@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - HMS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+    <script>protectRoute(['patient']);</script>
+</head>
+<body>
+    <header>
+        <div class="container nav">
+            <nav>
+                <h1>HMS Patient Portal</h1>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#" id="logoutBtnDash">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#" class="active">My Dashboard</a></li>
+                <li><a href="#">Book Appointment</a></li>
+                <li><a href="#">Medical History</a></li>
+                <li><a href="#">Prescriptions</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2>Patient Dashboard</h2>
+            <p>Welcome! Here you can book appointments and view your medical history.</p>
+            
+            <div style="margin-top: 1.5rem;">
+                <button class="btn btn-primary">Book New Appointment</button>
+            </div>
+
+            <div class="table-container" style="margin-top: 2rem;">
+                <h3>My Appointments</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Specialization</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5">No upcoming appointments</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('logoutBtnDash').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
